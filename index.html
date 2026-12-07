@@ -516,6 +516,21 @@ button.cta{width:100%;color:#fff}
 button.booking-mini{border:0;font-size:15.5px}
 button.floating-book{font-family:inherit}
 
+
+/* Classic 3D hand pointer: inviting tap animation */
+.booking-panel .hand-cue{
+ display:grid;place-items:center;
+ width:56px;height:56px;flex:0 0 56px;
+ border-radius:17px;
+ border:1px solid rgba(255,255,255,.5);
+ background:linear-gradient(150deg,rgba(255,255,255,.25),rgba(255,255,255,.08));
+ box-shadow:inset 0 2px 2px #ffffff55,0 6px 13px #003e2455;
+ animation:handTap 1.8s ease-in-out infinite!important;
+}
+.booking-panel .hand-cue i{font-size:31px;filter:drop-shadow(0 2px 2px #084e2c77)}
+@keyframes handTap{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(6px) scale(.87)}70%{transform:translateY(0) scale(1.05)}}
+@media(max-width:639px){.booking-panel .hand-cue{width:39px;height:43px;flex-basis:39px;border-radius:12px}.booking-panel .hand-cue i{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.booking-panel .hand-cue{animation:none!important}}
 </style>
 </head>
 
@@ -547,7 +562,7 @@ button.floating-book{font-family:inherit}
       <button type="button" class="cta" id="bookBtn" aria-label="احجز موعدك الآن">
         <span class="cta-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
         <span class="cta-text"><strong id="bookingHeading">احجز موعدك الآن</strong><small>اختر العيادة واليوم والموعد المناسب لك</small></span>
-        <span class="cta-arrow"><i class="fa-solid fa-arrow-up-left" aria-hidden="true"></i></span>
+        <span class="cta-arrow hand-cue" aria-hidden="true"><i class="fa-solid fa-hand-pointer"></i></span>
       </button>
       <p class="booking-hint">الحجز الإلكتروني هو الطريقة الأساسية لتحديد موعد الكشف أو الاستشارة</p>
       <div class="booking-steps" aria-label="خطوات الحجز"><span><b>١</b> اختر العيادة</span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><b>٢</b> اختر الموعد</span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><b>٣</b> أكّد الحجز</span></div>
