@@ -442,6 +442,18 @@ body{background:linear-gradient(140deg,#d7f1fb,#f5fcff 55%,#eaf7f0);padding-bott
 @media(max-width:639px){.content{padding:12px}.hero{padding:19px 14px}.hero h1{font-size:24px}.photo{width:78px;height:78px;min-width:78px}.booking-panel{padding:12px;margin-bottom:16px}.booking-panel .cta{min-height:110px;padding:12px;gap:9px}.booking-panel .cta-icon{width:50px;height:50px;min-width:50px;font-size:24px}.booking-panel .cta-text strong{font-size:24px}.booking-panel .cta-text small{font-size:12px}.booking-heading{font-size:12px}.booking-heading span:last-child{font-size:10px}.sec{padding:12px}.floating-book{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;min-height:60px;align-items:center;justify-content:center;gap:12px;background:#088b4f;color:#fff;text-decoration:none;font-size:19px;font-weight:900;border:2px solid #fff;border-radius:17px;box-shadow:0 11px 30px #073e2c55}}
 @media(prefers-reduced-motion:reduce){.cta,.cta-arrow,.dot{animation:none!important}}
 
+
+/* Second-pass UX: guided booking and useful clinic details */
+.booking-steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;padding:12px 3px 1px;font-size:13px;font-weight:800;color:#1f6548}
+.booking-steps span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.booking-steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d2f5df;color:#075f3a;font-size:13px}
+.booking-steps>i{font-size:11px;color:#61aa87}
+.clinic-address{margin:12px 0 2px;padding:11px 12px;border:1px solid #dbeaf3;border-radius:12px;background:#f1f8fe;color:#224c6b;font-weight:800;font-size:14px;line-height:1.8}
+.clinic-address::before{content:"📍";margin-left:7px}
+.booking-panel .cta:hover{transform:translateY(-2px)}
+.floating-book:focus-visible,.booking-mini:focus-visible{outline:3px solid #77c4f7;outline-offset:3px}
+@media(max-width:380px){.booking-steps{gap:5px;font-size:11px}.booking-steps b{width:21px;height:21px}}
+
 </style>
 </head>
 
@@ -475,7 +487,8 @@ body{background:linear-gradient(140deg,#d7f1fb,#f5fcff 55%,#eaf7f0);padding-bott
         <span class="cta-text"><strong id="bookingHeading">احجز موعدك الآن</strong><small>اختر العيادة واليوم والموعد المناسب لك</small></span>
         <span class="cta-arrow"><i class="fa-solid fa-arrow-up-left" aria-hidden="true"></i></span>
       </a>
-      <p class="booking-hint">اضغط الزر الأخضر للحجز المباشر — العيادات أدناه للموقع والتواصل</p>
+      <p class="booking-hint">الحجز الإلكتروني هو الطريقة الأساسية لتحديد موعد الكشف أو الاستشارة</p>
+      <div class="booking-steps" aria-label="خطوات الحجز"><span><b>١</b> اختر العيادة</span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><b>٢</b> اختر الموعد</span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><b>٣</b> أكّد الحجز</span></div>
     </section>
 
     <!-- ===================== RULES ===================== -->
@@ -496,7 +509,7 @@ body{background:linear-gradient(140deg,#d7f1fb,#f5fcff 55%,#eaf7f0);padding-bott
     <!-- ===================== CLINICS ===================== -->
     <section class="sec">
       <h2 class="sec-head"><span class="num">١</span> العيادات والمواقع</h2>
-      <p class="sec-copy">اختر العيادة لمعرفة موقعها والتواصل معها. للحجز اضغط الزر الأخضر بالأعلى.</p>
+      <p class="sec-copy">اختر المكان لمعرفة عنوانه ورابط الخريطة ووسيلة التواصل. الحجز من الزر الأخضر بالأعلى.</p>
 
       <div class="clinics" id="clinics"></div>
 
@@ -511,12 +524,14 @@ body{background:linear-gradient(140deg,#d7f1fb,#f5fcff 55%,#eaf7f0);padding-bott
         </a>
       </div>
       <div class="selected-label" id="selectedLabel"></div>
+      <div class="clinic-address" id="clinicAddress" role="status" aria-live="polite"></div>
       <a class="booking-mini" id="bookSecond" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-calendar-check"></i> احجز موعد الكشف أو الاستشارة</a>
     </section>
 
     <!-- ===================== GENERAL ===================== -->
     <section class="sec" id="generalSection">
       <h2 class="sec-head"><span class="num">٢</span> استفسارات عامة</h2>
+      <p class="sec-copy">للاستفسارات غير المتعلقة باختيار الموعد، يمكن التواصل عبر واتساب. يُرجى عدم إرسال بيانات طبية حساسة دون ضرورة.</p>
       <a class="btn btn-general" id="generalWaBtn" href="#" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-whatsapp"></i>
         راسلنا على واتساب
@@ -547,6 +562,8 @@ const CONFIG = {
     {
       id: 'heliopolis',
       name: 'عيادة مصر الجديدة',
+      address: '٣٤ أ شارع الحجاز، ميدان المحكمة، مصر الجديدة، القاهرة',
+      type: 'clinic',
       when: 'السبت • الأحد • الثلاثاء — مساءً',
       icon: 'fa-solid fa-house-medical',
       color: '#0f6fc4',
@@ -556,7 +573,9 @@ const CONFIG = {
     },
     {
       id: 'wadi',
-      name: 'مستشفى وادي النيل',
+      name: 'مستشفى وادي النيل — يوم العمليات',
+      address: 'مستشفى وادي النيل، القاهرة — يوم العمليات الجراحية وليس عيادة للكشف',
+      type: 'surgery',
       when: 'الاثنين — صباحًا',
       icon: 'fa-solid fa-hospital',
       color: '#7a4bd1',
@@ -567,6 +586,8 @@ const CONFIG = {
     {
       id: 'toukh',
       name: 'عيادة طوخ',
+      address: '٣١ شارع أحمد عبد العزيز، بعد مستشفى طوخ المركزي، القليوبية',
+      type: 'clinic',
       when: 'الجمعة — بعد الظهر',
       icon: 'fa-solid fa-stethoscope',
       color: '#c46a00',
@@ -615,7 +636,8 @@ function selectClinic(id){
   if(c.map) map.href = c.map;
 
   document.getElementById('clinicActions').classList.toggle('single', !link || !c.map);
-  document.getElementById('selectedLabel').innerHTML = 'العيادة المختارة: <b>' + c.name + '</b>';
+  document.getElementById('selectedLabel').textContent = 'المكان المختار: ' + c.name;
+  document.getElementById('clinicAddress').textContent = c.address;
 }
 
 function init(){
@@ -648,7 +670,7 @@ function init(){
 
   const todayClinic = CONFIG.clinics.find(c => c.days.includes(today));
   if(todayClinic){
-    document.getElementById('todayText').textContent = 'العيادة اليوم: ' + todayClinic.name;
+    document.getElementById('todayText').textContent = 'الجدول اليوم: ' + todayClinic.name;
     document.getElementById('todayPill').hidden = false;
   }
 
